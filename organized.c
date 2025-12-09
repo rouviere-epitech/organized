@@ -16,7 +16,9 @@ int main(int argc, char **argv)
     if (argc != 1)
         return 84;
     if (workshop_shell(&workshop)) {
+        purge_list(&workshop);
         return 84;
     }
+    purge_list(&workshop);
     return 0;
 }
