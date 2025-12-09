@@ -28,14 +28,6 @@ static int cmp_list(int id, char *ref)
     return 1;
 }
 
-static void free_all(void *data)
-{
-    linked_list_t *to_delete = data;
-
-    free(to_delete->data.name);
-    free(to_delete);
-}
-
 static void display_adding(linked_list_t *to_delete)
 {
     print_type((int)to_delete->data.type);
