@@ -7,17 +7,29 @@
 #include "../include/my.h"
 #include "../include/struct.h"
 
+static int my_strcmp(char *current, char *type)
+{
+    int max = 0;
+    int min = 0;
+
+    for (int i = 0; current[i]; i += 1)
+        max += current[i];
+    for (int y = 0; type[y]; y += 1)
+        min += type[y];
+    return max - min;
+}
+
 static int get_type(char *str)
 {
-    if (strcmp(str, "ACTUATOR") == 0)
+    if (my_strcmp(str, "ACTUATOR") == 0)
         return 0;
-    if (strcmp(str, "DEVICE") == 0)
+    if (my_strcmp(str, "DEVICE") == 0)
         return 1;
-    if (strcmp(str, "PROCESSOR") == 0)
+    if (my_strcmp(str, "PROCESSOR") == 0)
         return 2;
-    if (strcmp(str, "SENSOR") == 0)
+    if (my_strcmp(str, "SENSOR") == 0)
         return 3;
-    if (strcmp(str, "WIRE") == 0)
+    if (my_strcmp(str, "WIRE") == 0)
         return 4;
     return 5;
 }
@@ -32,7 +44,7 @@ static void display_adding(char *component, char *name, int id)
     my_putstr("\" added.\n");
 }
 
-int push_to_list(void *data, char *type_current, char *name_current)
+static int push_to_list(void *data, char *type_current, char *name_current)
 {
     workshop_t *workshop = (workshop_t *)data;
     linked_list_t *new_node = malloc(sizeof(linked_list_t));
