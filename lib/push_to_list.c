@@ -44,6 +44,14 @@ static void display_adding(char *component, char *name, int id)
     my_putstr("\" added.\n");
 }
 
+static char *my_strdup(char *str)
+{
+    char *test = malloc(sizeof(char) * my_strlen(str) + 1);
+
+    my_strcpy(test, str);
+    return test;
+}
+
 static int push_to_list(void *data, char *type_current, char *name_current)
 {
     workshop_t *workshop = (workshop_t *)data;
@@ -56,8 +64,7 @@ static int push_to_list(void *data, char *type_current, char *name_current)
         my_putstr("Bad usage\n");
         return 84;
     }
-    new_node->data.name = malloc(sizeof(char) * my_strlen(name_current) + 1);
-    my_strcpy(new_node->data.name, name_current);
+    new_node->data.name = my_strdup(name_current);
     new_node->data.id = workshop->next_id;
     workshop->next_id++;
     new_node->next = workshop->list;
