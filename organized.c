@@ -8,13 +8,15 @@
 #include "include/shell.h"
 #include "include/struct.h"
 
-int main(int argc, char *argv[])
+int main(int argc, char **argv)
 {
     workshop_t workshop = {NULL, 0};
 
+    (void)argv;
     if (argc != 1)
         return 84;
-    if (workshop_shell(&workshop))
+    if (workshop_shell(&workshop)) {
         return 84;
+    }
     return 0;
 }
