@@ -7,7 +7,7 @@
 #include "../include/my.h"
 #include "../include/struct.h"
 
-static void print_type(int type)
+void print_type(int type)
 {
     if (type == 0)
         my_putstr("ACTUATOR");
@@ -26,6 +26,8 @@ int disp(void *data, char **args)
     linked_list_t **list = (linked_list_t **)data;
     linked_list_t *begin = *list;
 
+    if (args[0] != NULL)
+        return 81;
     while (begin != NULL) {
         print_type(begin->data.type);
         my_putstr(" n°");
