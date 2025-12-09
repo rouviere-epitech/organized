@@ -10,7 +10,8 @@ SRC 	= 	libshell/libshell.a \
 			lib/del_in_list.c \
 			lib/print_list.c \
 			lib/push_to_list.c \
-			lib/sort_a_list.c
+			lib/sort_a_list.c \
+			lib/purge_list.c
 
 CC 		=	epiclang -g3 -Wall -Wextra
 
