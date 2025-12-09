@@ -9,6 +9,7 @@
 
 int sort(void *data, char **args)
 {
-    my_putstr("sort\n");
+    (void)args;
+    (void)data;
     return 0;
 }
