@@ -1,0 +1,20 @@
+/*
+** EPITECH PROJECT, 2025
+** my_strlen
+** File description:
+** Task03 of day04
+*/
+
+#ifndef MY
+    #define MY
+    #include <stdio.h>
+    #include <stdlib.h>
+    #include <string.h>
+    #include <unistd.h>
+int my_putstr(char const *str);
+int my_put_nbr(int n);
+void my_putchar(char c);
+int my_strlen(char const *str);
+char *my_strcpy(char *dest, char const *src);
+int workshop_shell(void *data);
+#endif /* MY */
