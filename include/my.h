@@ -16,5 +16,6 @@ int my_put_nbr(int n);
 void my_putchar(char c);
 int my_strlen(char const *str);
 char *my_strcpy(char *dest, char const *src);
+void print_type(int type);
 int workshop_shell(void *data);
 #endif /* MY */
