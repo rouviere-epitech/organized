@@ -26,7 +26,8 @@ static void del_all_node(void *data)
         tmp->next = tmp->next->next;
         free_all(to_delete);
     }
-    free_all(tmp);
+    if (tmp != NULL)
+        free_all(tmp);
 }
 
 int purge_list(void *data)
