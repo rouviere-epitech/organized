@@ -7,16 +7,13 @@
 #include "../include/my.h"
 #include "../include/struct.h"
 
-static int my_strcmp(char *current, char *type)
+int my_strcmp(char *s1, char *s2)
 {
-    int max = 0;
-    int min = 0;
+    int i = 0;
 
-    for (int i = 0; current[i]; i += 1)
-        max += current[i];
-    for (int y = 0; type[y]; y += 1)
-        min += type[y];
-    return max - min;
+    while (s1[i] && s2[i] && s1[i] == s2[i])
+        i++;
+    return s1[i] - s2[i];
 }
 
 static int get_type(char *str)
@@ -62,6 +59,7 @@ static int push_to_list(void *data, char *type_current, char *name_current)
     new_node->data.type = get_type(type_current);
     if (new_node->data.type == 5) {
         my_putstr("Bad usage\n");
+        free(new_node);
         return 84;
     }
     new_node->data.name = my_strdup(name_current);
@@ -75,10 +73,20 @@ static int push_to_list(void *data, char *type_current, char *name_current)
 
 int add(void *data, char **args)
 {
+    int result;
+
+    if (args[0] == NULL) {
+        my_putstr("Bad usage\n");
+        return 84;
+    }
     for (int i = 0; args[i] != NULL; i += 2) {
-        if (args[i + 1] == NULL)
-            break;
-        push_to_list(data, args[i], args[i + 1]);
+        if (args[i + 1] == NULL) {
+            my_putstr("Bad usage\n");
+            return 84;
+        }
+        result = push_to_list(data, args[i], args[i + 1]);
+        if (result == 84)
+            return 84;
     }
     return 0;
 }
