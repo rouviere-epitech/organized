@@ -11,6 +11,8 @@
     #include <stdlib.h>
     #include <string.h>
     #include <unistd.h>
+    #include "struct.h"
+    #include "shell.h"
 int my_putstr(char const *str);
 int my_put_nbr(int n);
 void my_putchar(char c);
@@ -20,5 +22,6 @@ void print_type(int type);
 void free_all(void *data);
 int purge_list(void *data);
 int my_strcmp(char *current, char *type);
+linked_list_t *merge_sort(linked_list_t *head, int type);
 int workshop_shell(void *data);
 #endif /* MY */
