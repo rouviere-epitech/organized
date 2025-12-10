@@ -19,5 +19,6 @@ char *my_strcpy(char *dest, char const *src);
 void print_type(int type);
 void free_all(void *data);
 int purge_list(void *data);
+int my_strcmp(char *current, char *type);
 int workshop_shell(void *data);
 #endif /* MY */
