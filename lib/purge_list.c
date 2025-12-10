@@ -5,7 +5,6 @@
 ** Task03 of day04
 */
 #include "../include/my.h"
-#include "../include/struct.h"
 
 void free_all(void *data)
 {
@@ -21,13 +20,12 @@ static void del_all_node(void *data)
     linked_list_t *tmp = *list;
     linked_list_t *to_delete;
 
-    while (tmp != NULL && tmp->next != NULL) {
-        to_delete = tmp->next;
-        tmp->next = tmp->next->next;
+    while (tmp != NULL) {
+        to_delete = tmp;
+        tmp = tmp->next;
         free_all(to_delete);
     }
-    if (tmp != NULL)
-        free_all(tmp);
+    *list = NULL;
 }
 
 int purge_list(void *data)
