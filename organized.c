@@ -5,8 +5,6 @@
 ** Task03 of day04
 */
 #include "include/my.h"
-#include "include/shell.h"
-#include "include/struct.h"
 
 int main(int argc, char **argv)
 {
