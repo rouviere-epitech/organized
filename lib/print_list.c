@@ -23,11 +23,13 @@ void print_type(int type)
 
 int disp(void *data, char **args)
 {
-    linked_list_t **list = (linked_list_t **)data;
-    linked_list_t *begin = *list;
+    workshop_t *workshop = (workshop_t *)data;
+    linked_list_t *begin = workshop->list;
 
-    if (args[0] != NULL)
-        return 81;
+    if (args[0] != NULL) {
+        my_putstr("Bad usage\n");
+        return 84;
+    }
     while (begin != NULL) {
         print_type(begin->data.type);
         my_putstr(" n°");
