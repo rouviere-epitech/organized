@@ -73,6 +73,10 @@ int del(void *data, char **args)
 {
     workshop_t *workshop = (workshop_t *)data;
 
+    if (args[0] == NULL) {
+        my_putstr("Bad usage\n");
+        return 84;
+    }
     for (int i = 0; args[i] != NULL; i += 1) {
         del_in_head(&(workshop->list), args[i]);
     }
