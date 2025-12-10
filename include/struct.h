@@ -13,9 +13,17 @@ typedef enum type {
     DEVICE,
     PROCESSOR,
     SENSOR,
-    WIRE,
-    NOTHING
+    WIRE
 } type_t;
+
+typedef enum sort {
+    TYPE,
+    REVERSE_TYPE,
+    NAME,
+    REVERSE_NAME,
+    ID,
+    REVERSE_ID,
+} sort_t;
 
 typedef struct hardware_s {
     type_t type;
