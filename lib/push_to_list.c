@@ -5,7 +5,6 @@
 ** Task03 of day04
 */
 #include "../include/my.h"
-#include "../include/struct.h"
 
 int my_strcmp(char *s1, char *s2)
 {
