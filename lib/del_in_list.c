@@ -5,7 +5,6 @@
 ** Task03 of day04
 */
 #include "../include/my.h"
-#include "../include/struct.h"
 
 static int my_str_to_int(char *str)
 {
