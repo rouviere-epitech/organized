@@ -18,16 +18,10 @@ int get_sort(char *str)
 {
     if (my_strcmp(str, "TYPE") == 0)
         return 1;
-    if (my_strcmp(str, "REVERSE_TYPE") == 0)
-        return 2;
     if (my_strcmp(str, "NAME") == 0)
         return 3;
-    if (my_strcmp(str, "REVERSE_NAME") == 0)
-        return 4;
     if (my_strcmp(str, "ID") == 0)
         return 5;
-    if (my_strcmp(str, "REVERSE_ID") == 0)
-        return 6;
     return 0;
 }
 
