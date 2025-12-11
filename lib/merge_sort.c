@@ -58,14 +58,14 @@ static void compare_list_name(linked_list_t **left, linked_list_t **right,
 {
     switch (type) {
         case 3:
-            if (strcmp((*left)->data.name, (*right)->data.name) < 0){
+            if (my_strcmp((*left)->data.name, (*right)->data.name) < 0){
                 do_invert(left, temp);
             } else {
                 do_not_invert(right, temp);
             }
             break;
         case 4:
-            if (strcmp((*left)->data.name, (*right)->data.name) > 0) {
+            if (my_strcmp((*left)->data.name, (*right)->data.name) > 0) {
                 do_invert(left, temp);
             } else {
                 do_not_invert(right, temp);
