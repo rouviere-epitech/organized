@@ -41,7 +41,7 @@ int sort(void *data, char **args)
     }
     for (int i = 0; args[i] != NULL; i += 1) {
         result += get_sort(args[i]);
-        if (args[i + 1] != NULL && strcmp(args[i + 1], "-r") == 0) {
+        if (args[i + 1] != NULL && my_strcmp(args[i + 1], "-r") == 0) {
             i += 1;
             result += 1;
         }
